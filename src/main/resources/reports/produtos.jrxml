@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Relatório JasperReports simples para listar produtos -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="produtos" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              uuid="d6bfa2b1-7c7e-4c47-9e2c-1e2cfc0fba55">
+
+    <!-- Parâmetro de exemplo - DEVE vir antes dos campos -->
+    <parameter name="criadoPor" class="java.lang.String"/>
+
+    <!-- Fonte de dados -->
+    <field name="nome" class="java.lang.String"/>
+    <field name="preco" class="java.lang.Double"/>
+
+    <!-- Cabeçalho do relatório -->
+    <title>
+        <band height="50">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="30"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Relatório de Produtos]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="0" y="35" width="555" height="15"/>
+                <textElement textAlignment="Right">
+                    <font size="10" isItalic="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Gerado por: " + $P{criadoPor}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- Cabeçalho da tabela -->
+    <columnHeader>
+        <band height="20">
+            <staticText>
+                <reportElement x="0" y="0" width="300" height="20" backcolor="#E0E0E0"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Nome do Produto]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="300" y="0" width="255" height="20" backcolor="#E0E0E0"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Preço (R$)]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- Detalhes (linhas da tabela) -->
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="300" height="20"/>
+                <textElement verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{nome}]]></textFieldExpression>
+            </textField>
+            <textField pattern="###,##0.00">
+                <reportElement x="300" y="0" width="255" height="20"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{preco}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>
